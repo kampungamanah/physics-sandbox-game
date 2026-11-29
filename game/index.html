@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble Yard — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b3a4a; font-family: system-ui, -apple-system, sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px; background: #22303f; color: #eef4f8;
+  }
+  header h1 { font-size: 20px; margin: 0 8px 0 0; letter-spacing: 0.5px; white-space: nowrap; }
+  header h1 span { color: #ffd23f; }
+  #toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tool, .mode, .ctl {
+    border: 1px solid #4a6076; background: #31465a; color: #eef4f8;
+    border-radius: 8px; padding: 7px 11px; font-size: 14px; cursor: pointer;
+  }
+  .tool:hover, .mode:hover, .ctl:hover { background: #3d5a75; }
+  .tool.active, .mode.active { background: #ffd23f; color: #22303f; border-color: #ffd23f; font-weight: 700; }
+  .tool.preset { background: #3f6d4e; border-color: #5da271; }
+  .tool.danger { background: #6d3a3a; border-color: #a25d5d; }
+  #modes { display: flex; gap: 6px; margin-left: auto; }
+  #hud {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 6px 14px; background: #1b2836; color: #dbe8f2; font-size: 14px;
+  }
+  #hud b { color: #ffd23f; }
+  #score, #best { font-weight: 700; }
+  #hint { color: #9fc3dd; }
+  #message { color: #ffd23f; font-weight: 600; transition: opacity 0.3s; }
+  #hud .ctl { margin-left: auto; }
+  #stage { flex: 1; min-height: 0; display: flex; justify-content: center; background: #2b3a4a; }
+  #game { height: 100%; aspect-ratio: 16 / 9; max-width: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  footer { padding: 4px 14px; background: #22303f; color: #8fa9bd; font-size: 12px; }
+  footer kbd { background: #31465a; border-radius: 4px; padding: 0 5px; color: #eef4f8; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>TUMBLE <span>YARD</span></h1>
+    <div id="toolbar" aria-label="Build toolbar"></div>
+    <div id="modes" aria-label="Game mode"></div>
+  </header>
+  <div id="hud">
+    <span id="score">Score 0</span>
+    <span id="best">Best 0</span>
+    <span id="hint"></span>
+    <span id="message"></span>
+    <button type="button" class="ctl" id="gravity">Gravity: Earth</button>
+    <button type="button" class="ctl" id="wind">Wind: Calm</button>
+    <button type="button" class="ctl" id="pause">Pause</button>
+    <button type="button" class="ctl" id="mute">Sound: On</button>
+  </div>
+  <div id="stage">
+    <canvas id="game" aria-label="Tumble Yard physics sandbox: build towers, knock them down, stack past the line"></canvas>
+  </div>
+  <footer>
+    Keys: <kbd>1</kbd>–<kbd>9</kbd> tools &nbsp;·&nbsp; drag parts with Grab &nbsp;·&nbsp; pull back the Slingshot to launch &nbsp;·&nbsp; <kbd>Space</kbd> pause &nbsp;·&nbsp; <kbd>R</kbd> reset mode &nbsp;·&nbsp; <kbd>C</kbd> clear yard
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
